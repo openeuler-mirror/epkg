@@ -126,7 +126,7 @@ bash: ~/.epkg/envs/dev-alpine/ebin/gcc: Exec format error
 
 **原因**：elf-loader 损坏（变成脚本而非 ELF 二进制）。
 
-**解决**：见 [故障排查](./troubleshooting/elf-loader.md)
+**解决**：见 [故障排查](../troubleshooting/elf-loader.md)
 
 ### 问题 2: No such file or directory
 
