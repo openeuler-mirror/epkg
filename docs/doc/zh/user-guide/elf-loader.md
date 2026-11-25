@@ -27,6 +27,7 @@ ls -la ~/.epkg/envs/dev-alpine/ebin/
 ```
 
 **硬链接计数说明**：
+
 - 计数 > 1 表示是硬链接（共享 inode）
 - 计数 = 1 表示是独立文件或脚本
 
@@ -137,6 +138,7 @@ $ ~/.epkg/envs/dev-alpine/ebin/gcc: No such file or directory
 **原因**：包作为依赖安装，未创建 ebin 包装器。
 
 **解决**：直接请求包以触发暴露
+
 ```bash
 epkg -e dev-alpine install gcc
 ```
@@ -154,6 +156,7 @@ Error: Failed to create hard link: Invalid cross-device link
 ## 最佳实践
 
 1. **使用 ebin 包装器而非 run 命令**
+
    ```bash
    # 推荐
    ~/.epkg/envs/dev/ebin/gcc main.c -o main
@@ -163,6 +166,7 @@ Error: Failed to create hard link: Invalid cross-device link
    ```
 
 2. **添加 ebin 到 PATH**
+
    ```bash
    export PATH="$HOME/.epkg/envs/dev-alpine/ebin:$PATH"
    ```
@@ -172,6 +176,7 @@ Error: Failed to create hard link: Invalid cross-device link
    - 手动修改会破坏硬链接
 
 4. **定期验证 elf-loader**
+
    ```bash
    file ~/.epkg/envs/self/usr/bin/elf-loader
    ```
